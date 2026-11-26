@@ -381,3 +381,30 @@ html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis
   .FaresDev_rt-title{font-size:clamp(30px,9vw,44px)}
   .FaresDev_rtpct{font-size:34px}
 }
+
+.FaresDev_pres{position:relative;height:540px;margin-top:18px;perspective:1600px;overflow:hidden;border-radius:18px;border:1px solid var(--line);background:radial-gradient(80% 80% at 50% 40%,#16263f,#0a1322)}
+.FaresDev_stage3d{position:absolute;inset:0;transform-style:preserve-3d}
+.FaresDev_slide{position:absolute;left:50%;top:50%;width:min(860px,84%);aspect-ratio:16/9;background:#0d1526;border:1px solid rgba(201,163,91,.35);border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.65);transition:transform .75s cubic-bezier(.16,1,.3,1),opacity .5s;cursor:pointer;backface-visibility:hidden;will-change:transform}
+.FaresDev_slide img{width:100%;height:100%;object-fit:cover;display:block}
+.FaresDev_slide::after{content:"";position:absolute;inset:0;border:1px solid rgba(201,163,91,.22);border-radius:12px;pointer-events:none}
+.FaresDev_slide.FaresDev_cur{border-color:var(--gold);box-shadow:0 40px 80px -20px rgba(0,0,0,.7),0 0 0 1px rgba(201,163,91,.3)}
+.FaresDev_spno{position:absolute;bottom:10px;inset-inline-end:14px;font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--gold2);background:rgba(8,13,22,.75);padding:4px 10px;border-radius:4px}
+.FaresDev_pnav{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(8,13,22,.6);color:#fff;cursor:pointer;transition:.25s;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.FaresDev_pnav:hover{background:var(--gold);color:var(--navy);border-color:var(--gold);transform:translateY(-50%) scale(1.08)}
+.FaresDev_pnav.FaresDev_off{opacity:.25;pointer-events:none}
+.FaresDev_pprev{left:18px}.FaresDev_pnext{right:18px}
+html[dir=rtl] .FaresDev_pprev{left:auto;right:18px}html[dir=rtl] .FaresDev_pnext{right:auto;left:18px}
+.FaresDev_phud{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:16px;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:3px;color:#c9d2e2}
+.FaresDev_plabel{color:var(--gold)}
+@media(max-width:700px){.FaresDev_pres{height:300px}.FaresDev_pnav{width:38px;height:38px}.FaresDev_phud{font-size:9px;gap:10px}}
+
+.FaresDev_pfull{margin-inline-start:auto;font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,163,91,.4);padding:6px 12px;border-radius:20px;transition:.25s;display:flex;align-items:center;gap:6px}
+.FaresDev_pfull:hover{background:var(--gold);color:var(--navy)}
+
+.FaresDev_summ{margin:6px 0 22px;max-width:760px}
+.FaresDev_summ p{font-size:15px;line-height:1.9;color:var(--mut);margin:0 0 8px}
+.FaresDev_summ p.FaresDev_t-en{font-size:13px;color:var(--faint)}
+
+@media(max-width:700px){.FaresDev_slide{width:80%}.FaresDev_pres{height:280px}.FaresDev_pfull{font-size:0;gap:0;padding:7px 10px}.FaresDev_pfull i{font-size:11px}}
+@media(max-width:380px){.FaresDev_pres{height:240px}.FaresDev_phud{bottom:10px}}
+@media(max-width:600px){.FaresDev_pdfview{height:60vh}.FaresDev_summ p{font-size:14px}}

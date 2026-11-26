@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JUSTICE PROFESSION · البريزنتيشن — BRILLIANCE ACADEMY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a1322;--gold:#c9a35b;--gold2:#e2c98f;--ink:#eef1f6;--mono:'IBM Plex Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:var(--navy);color:var(--ink);font-family:'Cairo',sans-serif;overflow:hidden}
+.FD_bg{position:fixed;inset:0;background:
+ radial-gradient(60% 50% at 20% 10%,rgba(201,163,91,.14),transparent 60%),
+ radial-gradient(50% 45% at 85% 85%,rgba(64,110,180,.16),transparent 60%),
+ radial-gradient(40% 35% at 70% 20%,rgba(140,50,38,.1),transparent 60%),#070d18}
+.FD_bg::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(80% 80% at 50% 50%,#000,transparent)}
+.FD_bg::after{content:"";position:absolute;inset:-20%;background:conic-gradient(from 0deg,transparent,rgba(201,163,91,.05),transparent 30%);animation:FDspin 26s linear infinite}
+@keyframes FDspin{to{transform:rotate(360deg)}}
+.FD_orb{position:fixed;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none;z-index:0}
+.FD_orb.o1{width:420px;height:420px;background:rgba(201,163,91,.16);top:-120px;right:-100px;animation:FDfl 11s ease-in-out infinite alternate}
+.FD_orb.o2{width:360px;height:360px;background:rgba(64,110,180,.18);bottom:-100px;left:-80px;animation:FDfl 14s ease-in-out infinite alternate-reverse}
+@keyframes FDfl{to{transform:translate(60px,40px) scale(1.15)}}
+.FD_top{position:fixed;top:0;left:0;right:0;z-index:10;padding:20px 30px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.FD_brand{display:flex;align-items:center;gap:12px}
+.FD_brand img{width:42px;height:42px;border-radius:50%;border:1px solid var(--gold);object-fit:cover;box-shadow:0 0 20px rgba(201,163,91,.35)}
+.FD_brand b{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:20px;color:var(--gold2)}
+.FD_brand small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:3px;color:#8fa0bd}
+.FD_meta{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:#aab8cf;text-align:left}
+.FD_world{position:fixed;inset:0;z-index:1;perspective:1600px;perspective-origin:50% 46%}
+.FD_cam{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.FD_ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.FD_slide{position:absolute;left:0;top:0;width:min(880px,74vw);aspect-ratio:16/9;margin-left:calc(min(880px,74vw)/-2);margin-top:calc(min(880px,74vw)*-9/32);border-radius:14px;overflow:hidden;background:#0d1526;border:1px solid rgba(201,163,91,.3);box-shadow:0 50px 100px -30px rgba(0,0,0,.85);cursor:pointer;transition:transform 1s cubic-bezier(.22,1,.36,1),opacity .8s;transform-style:preserve-3d;backface-visibility:hidden;will-change:transform}
+.FD_slide img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.FD_slide::before{content:"";position:absolute;inset:0;border:1px solid rgba(201,163,91,.18);border-radius:14px;pointer-events:none;z-index:2}
+.FD_slide.FD_act{border-color:var(--gold);box-shadow:0 60px 120px -30px rgba(0,0,0,.9),0 0 60px -10px rgba(201,163,91,.35)}
+.FD_slide .FD_no{position:absolute;bottom:12px;inset-inline-end:16px;z-index:3;font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--gold2);background:rgba(8,13,22,.75);padding:5px 11px;border-radius:4px}
+.FD_hud{position:fixed;bottom:0;left:0;right:0;z-index:10;padding:22px 30px 24px;background:linear-gradient(transparent,rgba(7,13,24,.9));display:flex;flex-direction:column;gap:14px;align-items:center}
+.FD_pbar{position:relative;width:min(720px,80vw);height:3px;border-radius:3px;background:rgba(255,255,255,.14);cursor:pointer}
+.FD_pbar .FD_fill{position:absolute;inset-inline-start:0;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,#8a6a35,var(--gold),var(--gold2));transition:width .8s cubic-bezier(.22,1,.36,1)}
+.FD_row{display:flex;align-items:center;gap:16px}
+.FD_btn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(10,19,34,.65);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;transition:.3s cubic-bezier(.22,1,.36,1);backdrop-filter:blur(8px)}
+.FD_btn:hover{background:var(--gold);color:var(--navy);border-color:var(--gold);transform:translateY(-2px)}
+.FD_btn.FD_pp{width:54px;height:54px;font-size:16px;border-color:rgba(201,163,91,.5);box-shadow:0 0 24px -6px rgba(201,163,91,.5)}
+.FD_cnt{font-family:var(--mono);font-size:12px;letter-spacing:3px;color:#aab8cf}
+.FD_cnt b{color:var(--gold2);font-weight:500}
+.FD_tag{font-family:var(--mono);font-size:9px;letter-spacing:3px;color:#6d7f9c}
+.FD_hint{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);z-index:10;font-family:var(--mono);font-size:9px;letter-spacing:2px;color:#5d708c;opacity:0;transition:opacity .6s;pointer-events:none}
+.FD_hint.on{opacity:1}
+.FD_load{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;gap:20px;align-items:center;justify-content:center;background:var(--navy);transition:opacity .8s}
+.FD_load.off{opacity:0;pointer-events:none}
+.FD_load .FD_ring3d{width:70px;height:70px;position:relative;transform-style:preserve-3d;animation:FDspinz 2.4s linear infinite}
+.FD_load .FD_ring3d i{position:absolute;inset:0;border:2px solid rgba(201,163,91,.15);border-top-color:var(--gold);border-radius:50%}
+.FD_load .FD_ring3d i:nth-child(2){transform:rotateX(60deg) rotateY(30deg);animation-duration:3.2s}
+.FD_load .FD_ring3d i:nth-child(3){transform:rotateX(60deg) rotateY(60deg);animation-duration:4s}
+@keyframes FDspinz{to{transform:rotateY(360deg) rotateX(12deg)}}
+.FD_load p{font-family:var(--mono);font-size:10px;letter-spacing:4px;color:#8fa0bd}
+@media(max-width:700px){.FD_top{padding:14px 16px}.FD_meta{display:none}.FD_hud{padding:16px 14px 18px}.FD_slide{width:88vw}.FD_pbar{width:88vw}}
+</style>
+</head>
+<body>
+<div class="FD_bg"></div>
+<div class="FD_orb o1"></div><div class="FD_orb o2"></div>
+<div class="FD_top">
+  <div class="FD_brand"><img src="../images/seal-eagle.svg" alt=""><div><b>BRILLIANCE ACADEMY</b><small>JUSTICE PROFESSION · DECK 3D</small></div></div>
+  <div class="FD_meta">SUBMISSION · 2027<br>PHAROS UNIVERSITY</div>
+</div>
+<div class="FD_world" id="fdworld"><div class="FD_cam" id="fdcam"><div class="FD_ring" id="fdring"></div></div></div>
+<div class="FD_hint" id="fdhint">SPACE · ← → · اسحب للتنقل · CLICK ON SIDE SLIDES</div>
+<div class="FD_hud">
+  <div class="FD_pbar" id="fdbar"><div class="FD_fill" id="fdfill"></div></div>
+  <div class="FD_row">
+    <button class="FD_btn" id="fdprev" aria-label="prev"><i class="fa-solid fa-chevron-right"></i></button>
+    <button class="FD_btn FD_pp" id="fdpp" aria-label="play/pause"><i class="fa-solid fa-pause" id="fdpicon"></i></button>
+    <button class="FD_btn" id="fdnext" aria-label="next"><i class="fa-solid fa-chevron-left"></i></button>
+    <span class="FD_cnt"><b id="fdnum">01</b> / 16</span>
+    <span class="FD_tag">3D DECK · AUTO · <a href="deck-html/" style="color:#c9a35b;text-decoration:none">HTML EXPORT ↗</a></span>
+  </div>
+</div>
+<div class="FD_load" id="fdload"><div class="FD_ring3d"><i></i><i></i><i></i></div><p>LOADING DECK…</p></div>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script>
+const N=16,ring=document.getElementById('fdring'),cam=document.getElementById('fdcam'),
+      world=document.getElementById('fdworld'),num=document.getElementById('fdnum'),
+      fill=document.getElementById('fdfill'),bar=document.getElementById('fdbar'),
+      hint=document.getElementById('fdhint'),loadEl=document.getElementById('fdload'),
+      pp=document.getElementById('fdpp'),picon=document.getElementById('fdpicon');
+const pad=n=>String(n).padStart(2,'0');
+const slides=[];
+for(let i=0;i<N;i++){const d=document.createElement('div');d.className='FaresDev_slide FD_slide';
+  d.innerHTML='<img src="../images/pres-law/slide-'+pad(i+1)+'.png" alt="Slide '+(i+1)+'" loading="lazy"><span class="FD_no">'+pad(i+1)+' / '+N+'</span>';
+  d.dataset.i=i;ring.appendChild(d);slides.push(d);}
+let cur=0,playing=true,timer=null,dragX=0,dragging=false;
+function dist(i){let d=((i-cur)%N+N)%N;if(d>N/2)d-=N;return d;}
+function layout(){const sp=Math.min(430,innerWidth*.4);
+  slides.forEach((s,i)=>{const d=dist(i),ad=Math.abs(d),a=ad>2.4;
+    s.style.transform='translateX('+(d*sp)+'px) rotateY('+(-d*42)+'deg) translateZ('+(-ad*340)+'px) scale('+(1-ad*.09)+')';
+    s.style.opacity=a?0:1;s.style.zIndex=100-ad;s.style.pointerEvents=a?'none':'auto';
+    s.classList.toggle('FD_act',d===0);});
+  num.textContent=pad(cur+1);fill.style.width=((cur+1)/N*100)+'%';}
+function go(i){cur=((i%N)+N)%N;layout();}
+function next(){go(cur+1);}function prev(){go(cur-1);}
+function setPlay(p){playing=p;picon.className='fa-solid fa-'+(p?'pause':'play');
+  if(p){timer=setInterval(next,6500);}else clearInterval(timer);}
+function toggle(){setPlay(!playing);}
+document.getElementById('fdnext').onclick=()=>{next();resetIdle();};
+document.getElementById('fdprev').onclick=()=>{prev();resetIdle();};
+pp.onclick=()=>{toggle();resetIdle();};
+slides.forEach(s=>s.addEventListener('click',()=>{const d=dist(+s.dataset.i);if(d===1)next();else if(d===-1)prev();else if(d!==0)go(+s.dataset.i);resetIdle();}));
+bar.onclick=e=>{const r=bar.getBoundingClientRect(),x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));go(Math.floor(x*N));resetIdle();};
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();toggle();}
+  else if(e.key==='ArrowLeft')next();else if(e.key==='ArrowRight')prev();resetIdle();});
+addEventListener('mousemove',e=>{const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);
+  cam.style.transform='rotateY('+(x*7)+'deg) rotateX('+(-y*5)+'deg)';});
+addEventListener('mouseleave',()=>cam.style.transform='rotateY(0) rotateX(0)');
+let idleT;function resetIdle(){clearTimeout(idleT);idleT=setTimeout(()=>hint.classList.add('on'),4000);
+  setTimeout(()=>hint.classList.remove('on'),8000);}
+world.addEventListener('pointerdown',e=>{dragging=true;dragX=e.clientX;world.style.cursor='grabbing';});
+addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-dragX;
+  if(Math.abs(dx)>60){dx>0?prev():next();dragX=e.clientX;resetIdle();}});
+addEventListener('pointerup',()=>{dragging=false;world.style.cursor='grab';});
+world.style.cursor='grab';
+addEventListener('resize',layout);
+let loaded=0;slides.forEach(s=>{const im=s.querySelector('img');im.onload=()=>{if(++loaded>=4)setTimeout(()=>loadEl.classList.add('off'),600);};im.onerror=()=>{if(++loaded>=4)loadEl.classList.add('off');};});
+setTimeout(()=>loadEl.classList.add('off'),4000);
+go(0);setPlay(true);resetIdle();
+</script>
+</body>
+</html>
