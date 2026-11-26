@@ -1,0 +1,6 @@
+BrillianceAcademy.exe
+dist/
+build/
+__pycache__/
+*.pyc
+*.spec

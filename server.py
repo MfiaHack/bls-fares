@@ -1,7 +1,14 @@
-import os, sys, threading, webbrowser, time, math, glob, msvcrt
+import os, sys, threading, webbrowser, time, math, glob
+try:
+    import msvcrt
+except ImportError:
+    msvcrt = None
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 
-ROOT = os.path.dirname(os.path.abspath(sys.executable if getattr(sys, 'frozen', False) else __file__))
+if getattr(sys, 'frozen', False):
+    ROOT = getattr(sys, '_MEIPASS', os.path.dirname(sys.executable))
+else:
+    ROOT = os.path.dirname(os.path.abspath(__file__))
 os.chdir(ROOT)
 T0 = time.time()
 stats = {'req': 0, 'err': 0, 'bytes': 0}
@@ -99,21 +106,27 @@ def main():
     nfiles=step('Scanning files',count_files)
     pages=[f for f in os.listdir(ROOT) if f.endswith('.html')]
     step('Reading pages',lambda:'%d pages: %s'%(len(pages),', '.join(pages[:6])))
-    port=8642
-    for _ in range(20):
-        try:
-            srv=ThreadingHTTPServer(('127.0.0.1',port),H); break
-        except OSError: port+=1
-    else: w('  '+paint('x',CORAL)+' no free port\n'); return
-    local='http://localhost:%d'%port
-    w('\n  '+bold(paint('Server is running',TEAL))+'\n\n')
-    w('  '+paint('Local   ',GOLD)+paint(local,CREAM)+'\n')
-    w('\n  '+dim('keys:  o open browser   s stats   c clear   q quit')+'\n\n')
-    webbrowser.open(local)
-    threading.Thread(target=srv.serve_forever,daemon=True).start()
+    env_port = os.environ.get('PORT')
+    if env_port:
+        port = int(env_port); host = '0.0.0.0'
+    else:
+        port = 8642; host = '127.0.0.1'
+        for _ in range(20):
+            try:
+                srv = ThreadingHTTPServer((host, port), H); break
+            except OSError: port += 1
+        else:
+            w('  ' + paint('x', CORAL) + ' no free port\n'); return
+    local = 'http://localhost:%d' % port if host == '127.0.0.1' else 'http://0.0.0.0:%d' % port
+    w('\n  ' + bold(paint('Server is running', TEAL)) + '\n\n')
+    w('  ' + paint('Local   ', GOLD) + paint(local, CREAM) + '\n')
+    if host == '127.0.0.1':
+        w('\n  ' + dim('keys:  o open browser   s stats   c clear   q quit') + '\n\n')
+        webbrowser.open(local)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
     try:
         while True:
-            if msvcrt.kbhit():
+            if msvcrt and msvcrt.kbhit():
                 k=msvcrt.getwch()
                 if k in ('q','\x03'): shutdown(srv); return
                 if k=='o': webbrowser.open(local)
